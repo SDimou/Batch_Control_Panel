@@ -1,0 +1,32 @@
+{
+  "services": [
+    {
+      "id": "websocket",
+      "name": "Python WebSocket Server",
+      "command": "python -u Websocketv2.py",
+      "cwd": "C:\\Users\\user\\Desktop\\website\\Python_Files",
+      "autostart": true
+    },
+    {
+      "id": "api",
+      "name": "Python API (Uvicorn)",
+      "command": "uvicorn Files-API-Search:app --host 0.0.0.0 --port 8000",
+      "cwd": "C:\\Users\\user\\Desktop\\website\\Python_Files",
+      "autostart": true
+    },
+    {
+      "id": "fileserver",
+      "name": "HTTP File Server",
+      "command": "pushd \\\\SANFS2K19\\PublicPyrseia && python -u -m http.server 8080",
+      "cwd": "C:\\Windows",
+      "autostart": true
+    },
+    {
+      "id": "streamlit",
+      "name": "Streamlit App",
+      "command": "streamlit run app.py",
+      "cwd": "C:\\SAN_Printers",
+      "autostart": true
+    }
+  ]
+}

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Process Control Panel</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="pulse-ring">
+                    <!-- Terminal SVG Icon -->
+                    <svg class="logo-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+                </div>
+                <div>
+                    <h1>Batch Control Panel</h1>
+                    <p class="subtitle">Κεντρική διαχείριση & παρακολούθηση διεργασιών</p>
+                </div>
+            </div>
+            <div class="system-status">
+                <span class="status-pill">
+                    <span class="led-indicator running" id="conn-led"></span>
+                    <span id="conn-status">Σύνδεση...</span>
+                </span>
+            </div>
+        </header>
+
+        <!-- Main Content Grid -->
+        <main class="dashboard-grid">
+            
+            <!-- Sidebar: Process Cards -->
+            <section class="process-section">
+                <div class="section-title">
+                    <!-- Gears SVG Icon -->
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    <h2>Διεργασίες</h2>
+                </div>
+                
+                <div class="cards-container" id="process-cards">
+                    <div class="process-card loading" id="card-websocket">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <span class="led pulsing" id="led-websocket"></span>
+                                <h3>Python WebSocket Server</h3>
+                            </div>
+                            <span class="pid-tag" id="pid-websocket">PID: -</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="metric-row">
+                                <span class="metric-label">
+                                    <!-- CPU SVG Icon -->
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="15" x2="23" y2="15"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="15" x2="4" y2="15"></line></svg>
+                                    CPU
+                                </span>
+                                <span class="metric-value" id="cpu-websocket">-</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">
+                                    <!-- RAM SVG Icon -->
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="6" y1="5" x2="6" y2="9"></line><line x1="10" y1="5" x2="10" y2="9"></line><line x1="14" y1="5" x2="14" y2="9"></line><line x1="18" y1="5" x2="18" y2="9"></line></svg>
+                                    RAM
+                                </span>
+                                <span class="metric-value" id="ram-websocket">-</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">
+                                    <!-- Clock SVG Icon -->
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                    Uptime
+                                </span>
+                                <span class="metric-value" id="uptime-websocket">-</span>
+                            </div>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-start" id="start-websocket">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Start
+                            </button>
+                            <button class="btn btn-stop" id="stop-websocket" disabled>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h12v12H6z"/></svg> Stop
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="process-card loading" id="card-api">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <span class="led pulsing" id="led-api"></span>
+                                <h3>Python API (Uvicorn)</h3>
+                            </div>
+                            <span class="pid-tag" id="pid-api">PID: -</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="metric-row">
+                                <span class="metric-label">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="15" x2="23" y2="15"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="15" x2="4" y2="15"></line></svg>
+                                    CPU
+                                </span>
+                                <span class="metric-value" id="cpu-api">-</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="6" y1="5" x2="6" y2="9"></line><line x1="10" y1="5" x2="10" y2="9"></line><line x1="14" y1="5" x2="14" y2="9"></line><line x1="18" y1="5" x2="18" y2="9"></line></svg>
+                                    RAM
+                                </span>
+                                <span class="metric-value" id="ram-api">-</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                    Uptime
+                                </span>
+                                <span class="metric-value" id="uptime-api">-</span>
+                            </div>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-start" id="start-api">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Start
+                            </button>
+                            <button class="btn btn-stop" id="stop-api" disabled>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h12v12H6z"/></svg> Stop
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="process-card loading" id="card-fileserver">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <span class="led pulsing" id="led-fileserver"></span>
+                                <h3>HTTP File Server</h3>
+                            </div>
+                            <span class="pid-tag" id="pid-fileserver">PID: -</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="metric-row">
+                                <span class="metric-label">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="15" x2="23" y2="15"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="15" x2="4" y2="15"></line></svg>
+                                    CPU
+                                </span>
+                                <span class="metric-value" id="cpu-fileserver">-</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="6" y1="5" x2="6" y2="9"></line><line x1="10" y1="5" x2="10" y2="9"></line><line x1="14" y1="5" x2="14" y2="9"></line><line x1="18" y1="5" x2="18" y2="9"></line></svg>
+                                    RAM
+                                </span>
+                                <span class="metric-value" id="ram-fileserver">-</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                    Uptime
+                                </span>
+                                <span class="metric-value" id="uptime-fileserver">-</span>
+                            </div>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-start" id="start-fileserver">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Start
+                            </button>
+                            <button class="btn btn-stop" id="stop-fileserver" disabled>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h12v12H6z"/></svg> Stop
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="process-card loading" id="card-streamlit">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <span class="led pulsing" id="led-streamlit"></span>
+                                <h3>Streamlit App</h3>
+                            </div>
+                            <span class="pid-tag" id="pid-streamlit">PID: -</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="metric-row">
+                                <span class="metric-label">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="15" x2="23" y2="15"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="15" x2="4" y2="15"></line></svg>
+                                    CPU
+                                </span>
+                                <span class="metric-value" id="cpu-streamlit">-</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="6" y1="5" x2="6" y2="9"></line><line x1="10" y1="5" x2="10" y2="9"></line><line x1="14" y1="5" x2="14" y2="9"></line><line x1="18" y1="5" x2="18" y2="9"></line></svg>
+                                    RAM
+                                </span>
+                                <span class="metric-value" id="ram-streamlit">-</span>
+                            </div>
+                            <div class="metric-row">
+                                <span class="metric-label">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                    Uptime
+                                </span>
+                                <span class="metric-value" id="uptime-streamlit">-</span>
+                            </div>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-start" id="start-streamlit">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Start
+                            </button>
+                            <button class="btn btn-stop" id="stop-streamlit" disabled>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h12v12H6z"/></svg> Stop
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Console Log Window -->
+            <section class="console-section">
+                <div class="terminal-wrapper">
+                    <!-- Terminal Header with Tabs -->
+                    <div class="terminal-header">
+                        <div class="terminal-dots">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        
+                        <div class="terminal-tabs" id="terminal-tabs">
+                            <button class="tab-btn active" data-service="websocket">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> WebSocket Server
+                            </button>
+                            <button class="tab-btn" data-service="api">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg> Python API
+                            </button>
+                            <button class="tab-btn" data-service="fileserver">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path><path d="M2 10h20"></path></svg> File Server
+                            </button>
+                            <button class="tab-btn" data-service="streamlit">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg> Streamlit App
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Terminal Controls -->
+                    <div class="terminal-toolbar">
+                        <div class="toolbar-left">
+                            <svg class="text-muted" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+                            <span id="active-tab-title" class="active-title">WebSocket Server logs</span>
+                        </div>
+                        <div class="toolbar-right">
+                            <div class="search-box">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                                <input type="text" id="log-search" placeholder="Φίλτρο logs...">
+                            </div>
+                            <button class="tool-btn" id="toggle-autoscroll" title="Αυτόματο σκρολάρισμα">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 13 12 18 17 13"></polyline><polyline points="7 6 12 11 17 6"></polyline></svg> Auto-Scroll: On
+                            </button>
+                            <button class="tool-btn" id="clear-console" title="Καθαρισμός οθόνης">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg> Clear
+                            </button>
+                            <button class="tool-btn" id="download-logs" title="Λήψη αρχείου logs">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Download
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Terminal Screen -->
+                    <div class="terminal-body" id="terminal-screen">
+                        <div class="log-line system-line">--- Terminal Initialized. Please start processes to see outputs. ---</div>
+                    </div>
+                </div>
+            </section>
+            
+        </main>
+    </div>
+    
+    <script src="/static/app.js"></script>
+</body>
+</html>
