@@ -30,7 +30,8 @@ echo [INFO] Dependencies installed/checked successfully.
 echo.
 echo ===================================================
 echo  Starting Batch Control Panel Server...
-echo  Open http://localhost:8050 in your web browser.
+echo  Local access:   http://localhost:8050
+echo  Network access: http://[PC_IP_ADDRESS]:8050
 echo  Press Ctrl+C in this window to stop the server.
 echo ===================================================
 echo.
